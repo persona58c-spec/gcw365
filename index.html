@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김천시장애인복지협의회 | 함께 존중하고, 함께 자라나는 김천</title>
+  <meta name="description" content="김천시장애인복지협의회는 4개 장애인 단체의 연대로 출발하여 모든 장애인단체, 유관기관, 기업, 시민에게 열려 있는 김천시 장애인 복지 연대 협의체입니다." />
+
+  <!-- Pretendard & Noto Sans KR 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#142B5A',
+              teal: '#008075',
+              coral: '#EA5440',
+              amber: '#F49D1A',
+              bg: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 기본 타이포그래피 및 접근성 포커스 스타일 */
+    html {
+      font-size: 16px;
+      transition: font-size 0.2s ease;
+    }
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    *:focus-visible {
+      outline: 3px solid #F49D1A !important;
+      outline-offset: 2px !important;
+      border-radius: 4px;
+    }
+
+    /* 본문 바로가기 (웹 접근성 필수) */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      background: #142B5A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      font-weight: 700;
+      border-radius: 8px;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 고대비 모드 (High-Contrast Mode) */
+    html[data-theme="high-contrast"] body,
+    html[data-theme="high-contrast"] header,
+    html[data-theme="high-contrast"] section,
+    html[data-theme="high-contrast"] footer,
+    html[data-theme="high-contrast"] main,
+    html[data-theme="high-contrast"] .hc-bg {
+      background-color: #000000 !important;
+      background-image: none !important;
+      color: #FFFFFF !important;
+    }
+    html[data-theme="high-contrast"] .hc-card,
+    html[data-theme="high-contrast"] .hc-surface {
+      background-color: #111111 !important;
+      border: 2px solid #FFEA00 !important;
+      color: #FFFFFF !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="high-contrast"] h1,
+    html[data-theme="high-contrast"] h2,
+    html[data-theme="high-contrast"] h3,
+    html[data-theme="high-contrast"] h4,
+    html[data-theme="high-contrast"] .hc-accent {
+      color: #FFEA00 !important;
+    }
+    html[data-theme="high-contrast"] p,
+    html[data-theme="high-contrast"] li,
+    html[data-theme="high-contrast"] span,
+    html[data-theme="high-contrast"] label,
+    html[data-theme="high-contrast"] a,
+    html[data-theme="high-contrast"] dt,
+    html[data-theme="high-contrast"] dd {
+      color: #FFFFFF !important;
+    }
+    html[data-theme="high-contrast"] button.hc-btn-primary,
+    html[data-theme="high-contrast"] a.hc-btn-primary {
+      background-color: #FFEA00 !important;
+      color: #000000 !important;
+      border: 2px solid #FFFFFF !important;
+      font-weight: 800 !important;
+    }
+    html[data-theme="high-contrast"] button.hc-btn-secondary,
+    html[data-theme="high-contrast"] a.hc-btn-secondary {
+      background-color: #000000 !important;
+      color: #FFEA00 !important;
+      border: 2px solid #FFEA00 !important;
+    }
+    html[data-theme="high-contrast"] input,
+    html[data-theme="high-contrast"] select,
+    html[data-theme="high-contrast"] textarea {
+      background-color: #000000 !important;
+      color: #FFFFFF !important;
+      border: 2px solid #FFEA00 !important;
+    }
+    html[data-theme="high-contrast"] .hc-util-bar {
+      background-color: #111111 !important;
+      border-bottom: 2px solid #FFEA00 !important;
+    }
+
+    /* 홍보 영상 장면 전환 모션 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .promo-float { animation: floatSlow 5.5s ease-in-out infinite; }
+    .promo-scene-enter { animation: fadeSlideUp 0.55s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-navy selection:text-white">
+
+  <!-- 본문 바로가기 링크 -->
+  <a href="#main-content" class="skip-link">본문 바로가기</a>
+
+  <!-- 상단 웹 접근성 유틸리티 바 -->
+  <div class="hc-util-bar bg-brand-navy text-white text-xs sm:text-sm py-2 px-4 border-b border-white/10" role="region" aria-label="화면 설정 및 접근성 도구">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-slate-200">
+        <span class="inline-block w-2 h-2 rounded-full bg-brand-amber" aria-hidden="true"></span>
+        <span>함께 존중하고, 함께 자라나는 김천</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+        <!-- 글자 크기 조절 -->
+        <div class="flex items-center gap-1" role="group" aria-label="글자 크기 조절">
+          <span class="text-slate-300 mr-1 hidden sm:inline">글자 크기:</span>
+          <button type="button" id="font-sm" onclick="setFontSize('sm')" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 transition font-medium" aria-pressed="false">작게</button>
+          <button type="button" id="font-md" onclick="setFontSize('md')" class="px-2.5 py-1 rounded-md bg-white text-brand-navy font-bold transition" aria-pressed="true">보통</button>
+          <button type="button" id="font-lg" onclick="setFontSize('lg')" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 transition font-medium" aria-pressed="false">크게</button>
+        </div>
+
+        <!-- 고대비 모드 토글 -->
+        <button type="button" id="btn-contrast" onclick="toggleHighContrast()" class="flex items-center gap-1.5 px-3 py-1 rounded-md bg-brand-amber text-brand-navy font-bold hover:brightness-110 transition" aria-pressed="false">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <span id="contrast-label">고대비 모드</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 헤더 및 고정 내비게이션 -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- 로고 영역 -->
+        <a href="#" class="flex items-center gap-3 group" aria-label="김천시장애인복지협의회 홈으로 이동">
+          <svg class="w-12 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="46" r="10.5" fill="#142B5A"/>
+            <path d="M14 64 C14 58 22 57 28 57 C34 57 42 50 49 41 C51.5 38 55 41 52.5 45 C47 54 39 62 36 66 C34 78 46 95 66 106 L44 112 C26 98 14 80 14 64 Z" fill="#142B5A"/>
+            <circle cx="56" cy="31" r="11" fill="#008075"/>
+            <path d="M47 52 C47 45 55 44 62 42 C70 39 78 28 84 15 C86 11 90 13 88.5 18 C84 32 75 44 68 51 C64 68 74 88 94 102 L69 104 C53 89 45 68 47 52 Z" fill="#008075"/>
+            <circle cx="104" cy="31" r="11" fill="#EA5440"/>
+            <path d="M113 52 C113 45 105 44 98 42 C90 39 82 28 76 15 C74 11 70 13 71.5 18 C76 32 85 44 92 51 C96 68 86 88 66 102 L91 104 C107 89 115 68 113 52 Z" fill="#EA5440"/>
+            <circle cx="136" cy="46" r="10.5" fill="#F49D1A"/>
+            <path d="M146 64 C146 58 138 57 132 57 C126 57 118 50 111 41 C108.5 38 105 41 107.5 45 C113 54 121 62 124 66 C126 78 114 95 94 106 L116 112 C134 98 146 80 146 64 Z" fill="#F49D1A"/>
+            <path d="M22 121 Q80 96 138 121 Q80 106 22 121 Z" fill="#142B5A"/>
+            <path d="M36 127 Q80 109 124 127 Q80 116 36 127 Z" fill="#142B5A"/>
+          </svg>
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-brand-navy leading-tight">김천시장애인복지협의회</span>
+            <span class="text-[11px] sm:text-xs font-medium text-slate-500">Gimcheon Disabled Welfare Council</span>
+          </div>
+        </a>
+
+        <!-- 데스크톱 내비게이션 -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="주 메뉴">
+          <a href="#about" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-navy hover:bg-slate-100 transition">협의회 소개</a>
+          <a href="#programs" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-navy hover:bg-slate-100 transition">설립목적·사업</a>
+          <a href="#members" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-navy hover:bg-slate-100 transition">참여단체·열린협의회</a>
+          <a href="#video" onclick="handlePromoNavClick()" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-navy hover:bg-slate-100 transition">홍보영상</a>
+          <a href="#notices" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-navy hover:bg-slate-100 transition">공지사항</a>
+          <a href="#contact" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-navy text-white hover:bg-brand-navy/90 transition shadow-sm hc-btn-primary">오시는 길·문의</a>
+        </nav>
+
+        <!-- 모바일 햄버거 버튼 -->
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-brand-navy hover:bg-slate-100 transition" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
+          <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-5 shadow-lg hc-surface">
+      <nav class="flex flex-col space-y-1" aria-label="모바일 주 메뉴">
+        <a href="#about" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">협의회 소개</a>
+        <a href="#programs" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">설립목적·사업</a>
+        <a href="#members" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">참여단체·열린협의회</a>
+        <a href="#video" onclick="closeMobileMenu(); handlePromoNavClick();" class="px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">홍보영상</a>
+        <a href="#notices" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">공지사항</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="mt-2 px-4 py-3 rounded-xl text-base font-bold bg-brand-navy text-white text-center hc-btn-primary">오시는 길·문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main id="main-content">
+
+    <!-- 1. 히어로 섹션 (좌측 소개 + 우측 video_1.mp4 무음 메인 영상) -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/80 pt-14 pb-20 lg:pt-24 lg:pb-28">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-teal/10 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-amber/10 blur-3xl" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- 좌측 텍스트 영역 -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm mb-6 hc-card">
+              <span class="flex gap-1" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-navy"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-teal"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-coral"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span>
+              </span>
+              <span class="text-xs sm:text-sm font-bold text-brand-navy">김천시 장애인 복지 연대 협의체</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-brand-navy leading-tight tracking-tight mb-6">
+              함께 존중하고,<br class="hidden sm:inline" />
+              <span class="text-brand-teal">함께 자라나는 김천</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              <strong class="text-brand-navy font-bold">4개 단체로 출발하지만 장애인단체, 유관기관, 기업, 개인 모두에게 열려 있는 김천시 장애인 복지 연대 협의체</strong>입니다. 상호 협력과 정보 공유를 통해 장애인의 권익 향상과 복지 증진에 기여합니다.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#programs" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-brand-navy text-white font-bold text-base shadow-lg shadow-brand-navy/20 hover:bg-brand-navy/90 hover:-translate-y-0.5 transition hc-btn-primary">
+                주요 사업 보기
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </a>
+              <a href="#video" onclick="handlePromoNavClick()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white text-brand-navy font-bold text-base border-2 border-slate-200 hover:border-brand-teal hover:text-brand-teal transition hc-btn-secondary">
+                홍보 영상·음성 안내
+              </a>
+            </div>
+          </div>
+
+          <!-- 우측 메인 영상 카드 (video_1.mp4 완전 무음 자동 재생) -->
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-3xl p-3 sm:p-4 shadow-xl border border-slate-200/80 hc-card">
+              <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-navy">
+                <!-- 메인 무음 영상 (index.html과 같은 폴더의 video_1.mp4 자동 로드) -->
+                <video
+                  id="main-promo-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="w-full h-full object-cover"
+                  aria-label="김천시장애인복지협의회 메인 영상 (무음)"
+                ></video>
+
+                <!-- 좌측 상단 배지 -->
+                <div class="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-navy/75 backdrop-blur-md text-white text-xs font-bold border border-white/15">
+                  <span class="w-2 h-2 rounded-full bg-brand-amber animate-pulse" aria-hidden="true"></span>
+                  <span>김천시장애인회관 · 무음</span>
+                </div>
+
+                <!-- 우측 하단 커스텀 미니 컨트롤 (음소거 해제 버튼 없음) -->
+                <div class="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 bg-brand-navy/80 backdrop-blur-md p-1.5 rounded-xl border border-white/15 shadow-lg">
+                  <button type="button" id="btn-main-play" onclick="toggleMainVideoPlay()" class="p-2 rounded-lg text-white hover:bg-white/20 transition" aria-label="영상 일시정지" title="재생 / 일시정지">
+                    <svg id="icon-main-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <svg id="icon-main-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                  <button type="button" onclick="restartMainVideo()" class="p-2 rounded-lg text-white hover:bg-white/20 transition" aria-label="처음부터 보기" title="처음부터 보기">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                  </button>
+                  <button type="button" onclick="fullscreenMainVideo()" class="p-2 rounded-lg text-white hover:bg-white/20 transition" aria-label="전체화면으로 보기" title="전체화면">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- video_1.mp4 파일이 없을 때 표시되는 깔끔한 브랜드 폴백 화면 -->
+                <div id="main-video-fallback" class="hidden absolute inset-0 z-20 bg-gradient-to-br from-brand-navy via-[#18356E] to-[#0E1E3D] flex flex-col items-center justify-center text-center p-6">
+                  <svg class="w-24 h-20 mb-3 promo-float" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="24" cy="46" r="10.5" fill="#FFFFFF"/>
+                    <path d="M14 64 C14 58 22 57 28 57 C34 57 42 50 49 41 C51.5 38 55 41 52.5 45 C47 54 39 62 36 66 C34 78 46 95 66 106 L44 112 C26 98 14 80 14 64 Z" fill="#FFFFFF"/>
+                    <circle cx="56" cy="31" r="11" fill="#008075"/>
+                    <path d="M47 52 C47 45 55 44 62 42 C70 39 78 28 84 15 C86 11 90 13 88.5 18 C84 32 75 44 68 51 C64 68 74 88 94 102 L69 104 C53 89 45 68 47 52 Z" fill="#008075"/>
+                    <circle cx="104" cy="31" r="11" fill="#EA5440"/>
+                    <path d="M113 52 C113 45 105 44 98 42 C90 39 82 28 76 15 C74 11 70 13 71.5 18 C76 32 85 44 92 51 C96 68 86 88 66 102 L91 104 C107 89 115 68 113 52 Z" fill="#EA5440"/>
+                    <circle cx="136" cy="46" r="10.5" fill="#F49D1A"/>
+                    <path d="M146 64 C146 58 138 57 132 57 C126 57 118 50 111 41 C108.5 38 105 41 107.5 45 C113 54 121 62 124 66 C126 78 114 95 94 106 L116 112 C134 98 146 80 146 64 Z" fill="#F49D1A"/>
+                    <path d="M22 121 Q80 96 138 121 Q80 106 22 121 Z" fill="#FFFFFF"/>
+                    <path d="M36 127 Q80 109 124 127 Q80 116 36 127 Z" fill="#FFFFFF"/>
+                  </svg>
+                  <p class="text-white font-extrabold text-base sm:text-lg mb-1">김천시장애인복지협의회</p>
+                  <p class="text-slate-200 text-xs sm:text-sm max-w-md leading-relaxed">
+                    함께 존중하고, 함께 자라나는 김천
+                  </p>
+                </div>
+              </div>
+
+              <!-- 영상 하단 요약 -->
+              <div class="mt-3 px-2 pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-center sm:text-left">
+                <div>
+                  <p class="text-sm sm:text-base font-extrabold text-brand-navy">함께 피어나는 김천, 함께 그려가는 내일</p>
+                  <p class="text-xs text-slate-500">2026년 8월 1일 결성 · 정관 시행일 2026년 8월 10일</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 text-xs font-bold">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-brand-navy hc-surface">4개+ 열린 연대</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-teal/10 text-brand-teal hc-surface">9개 호 목적사업</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 협의회 소개 & 로고의 의미 (CI) -->
+    <section id="about" class="py-16 lg:py-24 bg-brand-bg border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 인사말 및 설립 취지 -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-200/80 mb-14 reveal hc-card">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-brand-navy/10 text-brand-navy font-bold text-xs sm:text-sm mb-3 hc-card">ABOUT US</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy leading-snug">
+                김천시장애인복지협의회<br />인사말 및 설립 취지
+              </h2>
+            </div>
+            <div class="lg:col-span-8 space-y-4 text-slate-600 leading-relaxed text-base">
+              <p>
+                <strong class="text-brand-navy">김천시장애인복지협의회</strong>는 2026년 8월 1일, 김천시 소재 4개 장애인 단체(교통·지체·시각·뇌병변)가 상호 존중과 연대의 정신으로 뜻을 모아 결성한 공식 장애인 복지 협의체입니다.
+              </p>
+              <p>
+                4개 단체의 연대로 힘찬 첫걸음을 시작했지만, 김천시장애인복지협의회는 여기서 멈추지 않습니다. 장애인 복지 향상에 뜻을 함께하는 김천시 모든 장애인단체, 유관 단체·기관, 기업·회사, 그리고 개인 누구에게나 활짝 열려 있으며, 투명하고 책임감 있는 운영으로 장애인의 삶의 질을 높여 나가겠습니다.
+              </p>
+              <div class="pt-2 flex items-center gap-3">
+                <span class="text-sm font-bold text-brand-navy">김천시장애인복지협의회 대표회장</span>
+                <span class="text-lg font-extrabold text-brand-teal">맹 점 수</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 로고의 의미 (CI) -->
+        <div id="ci" class="reveal">
+          <div class="text-center mb-10">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-teal/10 text-brand-teal font-bold text-xs sm:text-sm mb-3 hc-card">BRAND IDENTITY</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy">로고의 의미 (CI)</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">네 사람이 손을 맞대고 꽃잎처럼 피어나는 협의회의 상징을 소개합니다.</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition text-center hc-card">
+              <div class="h-20 flex items-center justify-center mb-5">
+                <svg class="w-20 h-16" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="24" cy="46" r="10.5" fill="#142B5A"/>
+                  <path d="M14 64 C14 58 22 57 28 57 C34 57 42 50 49 41 C51.5 38 55 41 52.5 45 C47 54 39 62 36 66 C34 78 46 95 66 106 L44 112 C26 98 14 80 14 64 Z" fill="#142B5A"/>
+                  <circle cx="56" cy="31" r="11" fill="#142B5A"/>
+                  <path d="M47 52 C47 45 55 44 62 42 C70 39 78 28 84 15 C86 11 90 13 88.5 18 C84 32 75 44 68 51 C64 68 74 88 94 102 L69 104 C53 89 45 68 47 52 Z" fill="#142B5A"/>
+                  <circle cx="104" cy="31" r="11" fill="#142B5A"/>
+                  <path d="M113 52 C113 45 105 44 98 42 C90 39 82 28 76 15 C74 11 70 13 71.5 18 C76 32 85 44 92 51 C96 68 86 88 66 102 L91 104 C107 89 115 68 113 52 Z" fill="#142B5A"/>
+                  <circle cx="136" cy="46" r="10.5" fill="#142B5A"/>
+                  <path d="M146 64 C146 58 138 57 132 57 C126 57 118 50 111 41 C108.5 38 105 41 107.5 45 C113 54 121 62 124 66 C126 78 114 95 94 106 L116 112 C134 98 146 80 146 64 Z" fill="#142B5A"/>
+                  <path d="M22 121 Q80 96 138 121 Q80 106 22 121 Z" fill="#142B5A"/>
+                  <path d="M36 127 Q80 109 124 127 Q80 116 36 127 Z" fill="#142B5A"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-brand-navy mb-2">화합과 희망 (HARMONY)</h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                네 사람이 손을 맞대고 꽃잎처럼 피어나는 모습은 지역사회와 함께 성장하는 화합과 희망을 상징합니다.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition text-center hc-card">
+              <div class="h-20 flex items-center justify-center gap-3.5 mb-5" aria-hidden="true">
+                <span class="w-6 h-6 rounded-full bg-brand-navy shadow-sm"></span>
+                <span class="w-6 h-6 rounded-full bg-brand-teal shadow-sm"></span>
+                <span class="w-6 h-6 rounded-full bg-brand-coral shadow-sm"></span>
+                <span class="w-6 h-6 rounded-full bg-brand-amber shadow-sm"></span>
+              </div>
+              <h3 class="text-xl font-extrabold text-brand-navy mb-2">4개 단체 연합 (UNITY)</h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                네 가지 색상의 네 사람은 지체·교통·뇌병변·시각장애인협회 4개 단체가 어우러지는 공동체를 의미합니다.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition text-center hc-card">
+              <div class="h-20 flex items-center justify-center mb-5">
+                <svg class="w-28 h-12" viewBox="0 0 140 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M8 34 Q70 6 132 34 Q70 18 8 34 Z" fill="#142B5A"/>
+                  <path d="M24 44 Q70 22 116 44 Q70 31 24 44 Z" fill="#142B5A"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-brand-navy mb-2">든든한 기반 (FOUNDATION)</h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                아래에서 이중으로 부드럽게 받쳐주는 곡선은 누구나 장벽 없이 편안하게 함께 걷는 복지 기반을 뜻합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 설립 목적 및 정관 제4조 목적사업 (9개 호 전체) -->
+    <section id="programs" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-amber/15 text-amber-700 font-bold text-xs sm:text-sm mb-3 hc-card">PURPOSE &amp; PROGRAMS</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy">설립 목적 및 정관 제4조 목적사업</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">김천시장애인복지협의회 운영 정관에 명시된 설립 목적과 9개 목적사업입니다.</p>
+        </div>
+
+        <!-- 정관 제2조(목적) 원문 -->
+        <div class="bg-gradient-to-r from-brand-navy via-[#1A3873] to-brand-teal rounded-3xl p-7 sm:p-10 text-white shadow-lg mb-12 hc-card">
+          <div class="flex flex-col md:flex-row md:items-center gap-5">
+            <div class="shrink-0">
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 border border-white/25 text-brand-amber font-extrabold text-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                정관 제2조 (목적)
+              </span>
+            </div>
+            <p class="text-base sm:text-xl font-bold leading-relaxed text-white">
+              “본회는 김천시 소재 장애인 관련 단체 간의 상호 협력과 정보 공유를 통해 장애인의 권익 향상과 복지 증진에 기여함을 목적으로 한다.”
+            </p>
+          </div>
+        </div>
+
+        <!-- 정관 제4조(사업) 9개 목적사업 -->
+        <div class="mb-5 flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-brand-navy">정관 제4조 (사업) — 9대 핵심 목적사업</h3>
+          <span class="text-xs sm:text-sm font-semibold text-slate-500">제2조의 목적 달성을 위해 수행하는 공식 사업</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center font-extrabold text-sm shrink-0">01</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">회원단체 간 협력 및 네트워크 구축</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">회원단체 간 긴밀한 소통과 정보 공유를 바탕으로 유기적인 연대 협력망을 구축합니다.</p>
+          </article>
+
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-teal text-white flex items-center justify-center font-extrabold text-sm shrink-0">02</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">장애인 복지 증진을 위한 정책 건의 및 대외 활동</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">현장의 목소리를 수렴하여 실효성 있는 장애인 복지 정책을 건의하고 적극적인 대외 활동을 전개합니다.</p>
+          </article>
+
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-coral text-white flex items-center justify-center font-extrabold text-sm shrink-0">03</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">장애인활동지원사업</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">「장애인활동 지원에 관한 법률」에 따른 장애인 활동지원서비스 제공, 활동지원사 운용·교육 및 관련 지원 사업을 수행합니다.</p>
+          </article>
+
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-amber text-white flex items-center justify-center font-extrabold text-sm shrink-0">04</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">김천시장애인회관 및 장애인 복지시설 위탁운영</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">김천시장애인회관 및 장애인 복지시설의 위탁운영, 시설 관리 및 운영 지원 사업을 투명하게 수행합니다.</p>
+          </article>
+
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center font-extrabold text-sm shrink-0">05</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">장애인일자리사업 수행</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">국가·지방자치단체 등으로부터 위탁받은 장애인일자리사업을 수행하여 장애인의 경제적 자립을 돕습니다.</p>
+          </article>
+
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-teal text-white flex items-center justify-center font-extrabold text-sm shrink-0">06</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">장애인 복지 관련 사업 및 권익 옹호 사업</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">장애인의 인권 보호와 권익 신장을 위한 상담, 지원 및 다양한 복지 관련 사업을 추진합니다.</p>
+          </article>
+
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-coral text-white flex items-center justify-center font-extrabold text-sm shrink-0">07</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">장애인 관련 행사 및 캠페인 운영</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">지역사회와 함께하는 장애인 인식 개선 캠페인, 문화·체육 행사 및 교류 프로그램을 운영합니다.</p>
+          </article>
+
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-amber text-white flex items-center justify-center font-extrabold text-sm shrink-0">08</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">정부·지자체·공공기관과의 협력 및 위탁 사업</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">정부, 김천시 및 공공기관과의 긴밀한 파트너십을 통해 공익적 협력 사업과 위탁 사업을 수행합니다.</p>
+          </article>
+
+          <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition hc-card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center font-extrabold text-sm shrink-0">09</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">그 밖에 본회의 목적 달성에 필요한 사업</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">김천시 장애인의 삶의 질 향상과 포용적 지역 공동체 실현을 위해 필요한 제반 사업을 추진합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 창립 4개 회원단체 및 '모두에게 열린 협의회' -->
+    <section id="members" class="py-16 lg:py-24 bg-brand-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-navy/10 text-brand-navy font-bold text-xs sm:text-sm mb-3 hc-card">MEMBER ORGANIZATIONS</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy">창립 4개 회원단체</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">김천시장애인복지협의회의 힘찬 첫걸음을 함께 시작한 4개 창립 참여 단체입니다.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+          <div class="bg-white rounded-3xl p-7 border-t-4 border-brand-navy shadow-sm hover:shadow-md transition hc-card">
+            <span class="inline-block text-xs font-bold text-brand-navy bg-brand-navy/10 px-2.5 py-1 rounded-md mb-4">창립단체 01</span>
+            <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-3">(사)한국교통장애인협회<br />김천시지회</h3>
+            <p class="text-sm text-slate-500 pt-3 border-t border-slate-100">대표 <strong class="text-slate-800 ml-1">맹점수</strong></p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border-t-4 border-brand-teal shadow-sm hover:shadow-md transition hc-card">
+            <span class="inline-block text-xs font-bold text-brand-teal bg-brand-teal/10 px-2.5 py-1 rounded-md mb-4">창립단체 02</span>
+            <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-3">(사)한국지체장애인협회<br />김천시지회</h3>
+            <p class="text-sm text-slate-500 pt-3 border-t border-slate-100">대표 <strong class="text-slate-800 ml-1">김길영</strong></p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border-t-4 border-brand-coral shadow-sm hover:shadow-md transition hc-card">
+            <span class="inline-block text-xs font-bold text-brand-coral bg-brand-coral/10 px-2.5 py-1 rounded-md mb-4">창립단체 03</span>
+            <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-3">(사)경북시각장애인연합회<br />김천시지회</h3>
+            <p class="text-sm text-slate-500 pt-3 border-t border-slate-100">대표 <strong class="text-slate-800 ml-1">송우규</strong></p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border-t-4 border-brand-amber shadow-sm hover:shadow-md transition hc-card">
+            <span class="inline-block text-xs font-bold text-amber-700 bg-brand-amber/15 px-2.5 py-1 rounded-md mb-4">창립단체 04</span>
+            <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-3">(사)한국뇌병변장애인인권협회<br />김천시지회</h3>
+            <p class="text-sm text-slate-500 pt-3 border-t border-slate-100">대표 <strong class="text-slate-800 ml-1">강동욱</strong></p>
+          </div>
+        </div>
+
+        <!-- 모두에게 열린 협의회 배너 & 4종 참여 카드 -->
+        <div class="bg-gradient-to-br from-brand-navy via-[#18356E] to-brand-navy rounded-3xl p-8 sm:p-12 text-white shadow-xl hc-card">
+          <div class="max-w-3xl mx-auto text-center mb-10">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/15 text-brand-amber font-bold text-xs sm:text-sm mb-4">OPEN TO EVERYONE</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold mb-4 leading-snug">모두에게 활짝 열린 김천시장애인복지협의회</h3>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              출발은 4개 단체로 시작하지만, 김천시 장애인 복지의 내일을 함께 만들어갈 <strong class="text-brand-amber font-bold">장애인단체, 유관 단체·기관, 기업·회사, 개인 모두에게 활짝 열려 있습니다.</strong>
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-9">
+            <!-- 1. 장애인단체 (최우선 강조) -->
+            <div class="relative bg-white/15 backdrop-blur-sm border-2 border-brand-amber rounded-2xl p-6 text-left flex flex-col justify-between hc-surface">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-md bg-brand-amber text-brand-navy font-extrabold text-xs mb-3">01 · 최우선 환영</span>
+                <h4 class="text-lg font-extrabold text-white mb-2">장애인단체 가입·연대</h4>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+                  김천시 소재 모든 장애인단체가 정관 제7조에 따라 가입 신청 및 이사회 승인을 거쳐 정회원으로 함께하실 수 있습니다.
+                </p>
+              </div>
+              <a href="#contact" onclick="selectInquiryType('장애인단체 가입 및 연대 문의')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-amber hover:underline">
+                가입·연대 문의하기 →
+              </a>
+            </div>
+
+            <!-- 2. 유관 단체·기관 -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 text-left flex flex-col justify-between hc-surface">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-md bg-brand-teal text-white font-bold text-xs mb-3">02 · 협력 파트너</span>
+                <h4 class="text-lg font-extrabold text-white mb-2">유관 단체·기관 협력</h4>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+                  사회복지기관, 교육·의료기관, 시민사회단체와의 공동 사업 및 지역 복지 네트워크 연대를 환영합니다.
+                </p>
+              </div>
+              <a href="#contact" onclick="selectInquiryType('유관 단체·기관 협력 문의')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-amber hover:underline">
+                기관 협력 문의하기 →
+              </a>
+            </div>
+
+            <!-- 3. 기업·회사 -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 text-left flex flex-col justify-between hc-surface">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-md bg-brand-coral text-white font-bold text-xs mb-3">03 · 사회공헌·ESG</span>
+                <h4 class="text-lg font-extrabold text-white mb-2">기업·회사 사회공헌</h4>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+                  장애인 일자리 연계, 물품·기금 후원, 임직원 봉사 등 따뜻한 지역사회 ESG 파트너십을 함께합니다.
+                </p>
+              </div>
+              <a href="#contact" onclick="selectInquiryType('기업·회사 사회공헌 및 후원 문의')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-amber hover:underline">
+                기업 협력 문의하기 →
+              </a>
+            </div>
+
+            <!-- 4. 개인 회원·자원봉사·후원 -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 text-left flex flex-col justify-between hc-surface">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-md bg-white/25 text-white font-bold text-xs mb-3">04 · 시민 참여</span>
+                <h4 class="text-lg font-extrabold text-white mb-2">개인 회원·봉사·후원</h4>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+                  장애인 복지에 관심 있는 김천 시민 누구나 개인 회원 가입, 자원봉사, 정기·일시 후원으로 동참할 수 있습니다.
+                </p>
+              </div>
+              <a href="#contact" onclick="selectInquiryType('개인 회원·자원봉사·후원 문의')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-amber hover:underline">
+                개인 참여 문의하기 →
+              </a>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-amber text-brand-navy font-extrabold text-sm sm:text-base hover:brightness-105 transition shadow-lg hc-btn-primary">
+              함께 참여·연대 신청하기
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 공식 홍보 영상 섹션 (video_2.mp4 연동 + 시각장애인 여성 내레이션·실시간 자막 + 공식 로고 마무리) -->
+    <section id="video" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-coral/10 text-brand-coral font-bold text-xs sm:text-sm mb-3 hc-card">OFFICIAL PROMO VIDEO</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy">함께 피어나는 김천, 공식 홍보 영상</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+            배경음 없이 <strong>시각장애인을 위한 부드러운 여성 내레이션</strong>과 <strong>실시간 자막</strong>으로 김천시장애인복지협의회 소개와 정관 목적사업을 안내합니다.
+          </p>
+        </div>
+
+        <!-- 16:9 배리어프리 홍보 영상 플레이어 -->
+        <div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-[#0B1730] hc-card">
+          <div id="promo-stage" class="relative w-full aspect-video overflow-hidden select-none bg-[#0B1730]" tabindex="0" aria-label="김천시장애인복지협의회 공식 홍보 영상">
+            <!-- (1) 공식 홍보 영상 레이어 (index.html과 같은 폴더의 video_2.mp4 자동 무한 루프 출력) -->
+            <video
+              id="promo-mp4-video"
+              autoplay
+              loop
+              playsinline
+              preload="auto"
+              class="hidden absolute inset-0 w-full h-full object-contain bg-black z-30"
+              aria-label="김천시장애인복지협의회 공식 홍보 영상"
+            ></video>
+
+            <!-- 홍보 영상 소리 끄기 / 켜기 토글 버튼 (기본: 영상+소리 출력) -->
+            <button
+              type="button"
+              id="promo-sound-btn"
+              onclick="togglePromoSound()"
+              class="hidden absolute top-4 right-4 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-amber text-brand-navy font-extrabold text-xs sm:text-sm shadow-xl hover:brightness-105 transition hc-btn-primary"
+              aria-label="홍보 영상 소리 끄기"
+            >
+              <svg id="promo-icon-mute" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+              </svg>
+              <svg id="promo-icon-unmute" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+              <span id="promo-sound-label">소리 끄기</span>
+            </button>
+
+            <!-- (2) video_2.mp4 미로드 시 자동 작동하는 시네마틱 모션 캔버스 -->
+            <canvas id="promo-bg-canvas" class="absolute inset-0 w-full h-full block z-0" aria-hidden="true"></canvas>
+
+            <!-- (3) 가독성을 위한 장면별 그라데이션 오버레이 -->
+            <div id="promo-gradient-overlay" class="absolute inset-0 z-[1] transition-all duration-1000 bg-gradient-to-br from-[#142B5A]/80 via-[#0E2448]/70 to-[#008075]/55" aria-hidden="true"></div>
+
+            <!-- 상단 상태 바 -->
+            <div id="promo-top-bar" class="absolute top-3 left-3 right-3 sm:top-5 sm:left-5 sm:right-5 z-20 flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white text-xs font-bold">
+                <span id="promo-live-dot" class="w-2 h-2 rounded-full bg-brand-amber animate-pulse"></span>
+                <span id="promo-scene-badge">SCENE 1 / 6 · 협의회 소개</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-brand-amber text-xs font-bold">
+                <span id="promo-source-status">시각장애인 배려 여성 내레이션</span>
+              </div>
+            </div>
+
+            <!-- 중앙 장면 비주얼 & 마지막 공식 로고 엔딩 영역 -->
+            <div id="promo-visual-layer" class="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-6 sm:px-12 pb-20 sm:pb-24 pt-12">
+              <!-- JS로 1~6장면 및 마지막 공식 로고 마무리 화면 렌더링 -->
+            </div>
+
+            <!-- 하단 실시간 고대비 자막 영역 -->
+            <div id="promo-subtitle-wrap" class="pointer-events-none absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-6 sm:right-6 z-20 flex justify-center transition-opacity duration-300">
+              <p id="promo-subtitle-text" class="max-w-3xl px-4 py-2.5 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-white text-xs sm:text-base font-bold leading-relaxed text-center shadow-lg" aria-live="polite">
+                안녕하세요. 함께 존중하고 함께 자라나는 김천, 김천시장애인복지협의회입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 공지사항 -->
+    <section id="notices" class="py-16 lg:py-24 bg-brand-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-navy/10 text-brand-navy font-bold text-xs sm:text-sm mb-3 hc-card">NOTICE &amp; NEWS</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy">공지사항 및 소식</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">김천시장애인복지협의회의 공식 안내와 주요 소식을 전해드립니다.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <button type="button" onclick="openNoticeModal(0)" class="text-left bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between hc-card">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-brand-navy/10 text-brand-navy font-bold text-xs mb-4">출범·정관</span>
+              <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-3">김천시장애인복지협의회 공식 출범 및 운영 정관 제정 안내</h3>
+              <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">2026년 8월 1일 4개 장애인 단체의 연대로 결성되었으며, 2026년 8월 10일 운영 정관을 제정·시행하였습니다.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>2026.08.10</span>
+              <span class="text-brand-teal">자세히 보기 →</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openNoticeModal(1)" class="text-left bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between hc-card">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-brand-teal/10 text-brand-teal font-bold text-xs mb-4">열린참여</span>
+              <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-3">신규 장애인단체 가입 및 유관기관·기업·개인 참여 안내</h3>
+              <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">김천시 장애인 복지의 내일을 함께할 모든 장애인단체, 유관기관, 기업, 시민 여러분께 활짝 열려 있습니다.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>2026.08.20</span>
+              <span class="text-brand-teal">자세히 보기 →</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openNoticeModal(2)" class="text-left bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between hc-card">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-brand-amber/15 text-amber-700 font-bold text-xs mb-4">복지사업</span>
+              <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-3">장애인활동지원·일자리·복지시설 지원 및 사무국 상담 안내</h3>
+              <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">김천시장애인회관 1층 사무국에서 정관 제4조 주요 목적사업과 관련한 방문·전화·이메일 상담을 운영합니다.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>2026.09.01</span>
+              <span class="text-brand-teal">자세히 보기 →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 오시는 길 & 온라인 참여·상담 문의 -->
+    <section id="contact" class="py-16 lg:py-24 bg-white border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-teal/10 text-brand-teal font-bold text-xs sm:text-sm mb-3 hc-card">LOCATION &amp; CONTACT</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy">오시는 길 및 참여·상담 문의</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">방문, 전화, 이메일 또는 아래 온라인 문의 폼으로 언제든 편하게 연락해 주세요.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- 좌측: 사무국 안내 -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-3xl p-7 sm:p-9 border border-slate-200/80 space-y-6 hc-card">
+            <div>
+              <h3 class="text-xl font-extrabold text-brand-navy mb-2">김천시장애인복지협의회 사무국</h3>
+              <p class="text-sm text-slate-600">장애인단체 가입, 복지사업 상담, 기관·기업 협력 및 자원봉사 문의를 친절히 안내해 드립니다.</p>
+            </div>
+
+            <dl class="space-y-4 text-sm sm:text-base">
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-brand-navy text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <dt class="font-bold text-brand-navy">주소</dt>
+                  <dd class="text-slate-600">경상북도 김천시 매목1길 65 김천시장애인회관 1층</dd>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-brand-teal text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <dt class="font-bold text-brand-navy">대표전화</dt>
+                  <dd><a href="tel:054-433-3900" class="text-slate-700 font-bold hover:text-brand-teal underline-offset-2 hover:underline">054-433-3900</a></dd>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-brand-coral text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <dt class="font-bold text-brand-navy">공식 이메일</dt>
+                  <dd><a href="mailto:gcw365@daum.net" class="text-slate-700 font-bold hover:text-brand-teal underline-offset-2 hover:underline">gcw365@daum.net</a></dd>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-brand-amber text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <dt class="font-bold text-brand-navy">운영시간</dt>
+                  <dd class="text-slate-600">평일 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00 / 주말·공휴일 휴무)</dd>
+                </div>
+              </div>
+            </dl>
+
+            <!-- 지도 바로가기 버튼 -->
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <a href="https://map.naver.com/p/search/경상북도%20김천시%20매목1길%2065" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-xl bg-[#03C75A] text-white font-bold text-xs sm:text-sm hover:brightness-95 transition hc-btn-primary">
+                네이버 지도 길찾기
+              </a>
+              <a href="https://map.kakao.com/link/search/경상북도%20김천시%20매목1길%2065" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-xl bg-[#FEE500] text-[#191919] font-bold text-xs sm:text-sm hover:brightness-95 transition hc-btn-secondary">
+                카카오맵 길찾기
+              </a>
+            </div>
+          </div>
+
+          <!-- 우측: 온라인 문의 폼 -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border border-slate-200 shadow-sm hc-card">
+            <h3 class="text-xl font-extrabold text-brand-navy mb-2">온라인 참여 · 상담 문의</h3>
+            <p class="text-sm text-slate-600 mb-6">문의 유형을 선택하고 내용을 남겨주시면 사무국 담당자가 신속히 연락드리겠습니다.</p>
+
+            <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+              <div>
+                <label for="inq-type" class="block text-sm font-bold text-brand-navy mb-1.5">문의 유형</label>
+                <select id="inq-type" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-brand-navy">
+                  <option value="장애인단체 가입 및 연대 문의">1. 장애인단체 가입 및 연대 문의</option>
+                  <option value="유관 단체·기관 협력 문의">2. 유관 단체·기관 협력 문의</option>
+                  <option value="기업·회사 사회공헌 및 후원 문의">3. 기업·회사 사회공헌 및 후원 문의</option>
+                  <option value="개인 회원·자원봉사·후원 문의">4. 개인 회원·자원봉사·후원 문의</option>
+                  <option value="장애인활동지원·일자리·복지사업 상담">5. 장애인활동지원·일자리·복지사업 상담</option>
+                  <option value="기타 일반 문의">6. 기타 일반 문의</option>
+                </select>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inq-name" class="block text-sm font-bold text-brand-navy mb-1.5">성함 / 단체·기업명</label>
+                  <input type="text" id="inq-name" required placeholder="예: 홍길동 / OO장애인협회" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-navy" />
+                </div>
+                <div>
+                  <label for="inq-phone" class="block text-sm font-bold text-brand-navy mb-1.5">연락처</label>
+                  <input type="tel" id="inq-phone" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-navy" />
+                </div>
+              </div>
+
+              <div>
+                <label for="inq-message" class="block text-sm font-bold text-brand-navy mb-1.5">문의 내용</label>
+                <textarea id="inq-message" rows="4" required placeholder="가입, 협력, 봉사, 복지사업 상담 등 궁금하신 내용을 자유롭게 적어주세요." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-navy resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-2xl bg-brand-navy text-white font-extrabold text-base hover:bg-brand-navy/90 transition shadow-md hc-btn-primary">
+                문의 접수하기
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 공식 로고 엔딩 마무리 섹션 -->
+    <section class="py-16 sm:py-20 bg-gradient-to-b from-slate-50 to-white border-t border-slate-200/80">
+      <div class="max-w-3xl mx-auto px-4 text-center reveal">
+        <div class="inline-flex flex-col items-center">
+          <svg class="w-36 h-28 sm:w-44 sm:h-36 mb-5 drop-shadow-sm" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="김천시장애인복지협의회 공식 로고">
+            <circle cx="24" cy="46" r="10.5" fill="#142B5A"/>
+            <path d="M14 64 C14 58 22 57 28 57 C34 57 42 50 49 41 C51.5 38 55 41 52.5 45 C47 54 39 62 36 66 C34 78 46 95 66 106 L44 112 C26 98 14 80 14 64 Z" fill="#142B5A"/>
+            <circle cx="56" cy="31" r="11" fill="#008075"/>
+            <path d="M47 52 C47 45 55 44 62 42 C70 39 78 28 84 15 C86 11 90 13 88.5 18 C84 32 75 44 68 51 C64 68 74 88 94 102 L69 104 C53 89 45 68 47 52 Z" fill="#008075"/>
+            <circle cx="104" cy="31" r="11" fill="#EA5440"/>
+            <path d="M113 52 C113 45 105 44 98 42 C90 39 82 28 76 15 C74 11 70 13 71.5 18 C76 32 85 44 92 51 C96 68 86 88 66 102 L91 104 C107 89 115 68 113 52 Z" fill="#EA5440"/>
+            <circle cx="136" cy="46" r="10.5" fill="#F49D1A"/>
+            <path d="M146 64 C146 58 138 57 132 57 C126 57 118 50 111 41 C108.5 38 105 41 107.5 45 C113 54 121 62 124 66 C126 78 114 95 94 106 L116 112 C134 98 146 80 146 64 Z" fill="#F49D1A"/>
+            <path d="M22 121 Q80 96 138 121 Q80 106 22 121 Z" fill="#142B5A"/>
+            <path d="M36 127 Q80 109 124 127 Q80 116 36 127 Z" fill="#142B5A"/>
+          </svg>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">김천시장애인복지협의회</h2>
+          <p class="text-base sm:text-lg font-bold text-slate-600 mt-1.5">함께 존중하고, 함께 자라나는 김천</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-brand-navy text-slate-300 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-10 bg-white rounded-xl p-1.5 flex items-center justify-center shrink-0">
+            <svg class="w-full h-full" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="24" cy="46" r="10.5" fill="#142B5A"/>
+              <path d="M14 64 C14 58 22 57 28 57 C34 57 42 50 49 41 C51.5 38 55 41 52.5 45 C47 54 39 62 36 66 C34 78 46 95 66 106 L44 112 C26 98 14 80 14 64 Z" fill="#142B5A"/>
+              <circle cx="56" cy="31" r="11" fill="#008075"/>
+              <path d="M47 52 C47 45 55 44 62 42 C70 39 78 28 84 15 C86 11 90 13 88.5 18 C84 32 75 44 68 51 C64 68 74 88 94 102 L69 104 C53 89 45 68 47 52 Z" fill="#008075"/>
+              <circle cx="104" cy="31" r="11" fill="#EA5440"/>
+              <path d="M113 52 C113 45 105 44 98 42 C90 39 82 28 76 15 C74 11 70 13 71.5 18 C76 32 85 44 92 51 C96 68 86 88 66 102 L91 104 C107 89 115 68 113 52 Z" fill="#EA5440"/>
+              <circle cx="136" cy="46" r="10.5" fill="#F49D1A"/>
+              <path d="M146 64 C146 58 138 57 132 57 C126 57 118 50 111 41 C108.5 38 105 41 107.5 45 C113 54 121 62 124 66 C126 78 114 95 94 106 L116 112 C134 98 146 80 146 64 Z" fill="#F49D1A"/>
+              <path d="M22 121 Q80 96 138 121 Q80 106 22 121 Z" fill="#142B5A"/>
+              <path d="M36 127 Q80 109 124 127 Q80 116 36 127 Z" fill="#142B5A"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-white font-extrabold text-lg leading-tight">김천시장애인복지협의회</p>
+            <p class="text-xs text-slate-400">함께 피어나는 김천, 함께 그려가는 내일</p>
+          </div>
+        </div>
+
+        <div class="text-xs sm:text-sm space-y-1">
+          <p>주소: 경상북도 김천시 매목1길 65 김천시장애인회관 1층</p>
+          <p>대표전화: <a href="tel:054-433-3900" class="text-white font-semibold hover:underline">054-433-3900</a> &nbsp;|&nbsp; 이메일: <a href="mailto:gcw365@daum.net" class="text-white font-semibold hover:underline">gcw365@daum.net</a></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <p>© 2026 김천시장애인복지협의회. All rights reserved.</p>
+        <p>결성일 2026년 8월 1일 · 운영 정관 시행일 2026년 8월 10일</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 공지사항 상세 모달 -->
+  <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target === this) closeNoticeModal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 hc-card">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-brand-navy/10 text-brand-navy font-bold text-xs">공지</span>
+        <button type="button" onclick="closeNoticeModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <h3 id="modal-title" class="text-xl font-extrabold text-brand-navy leading-snug mb-2">제목</h3>
+      <p id="modal-date" class="text-xs font-semibold text-slate-500 mb-5 pb-4 border-b border-slate-100">날짜</p>
+      <p id="modal-body" class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6 whitespace-pre-line">내용</p>
+      <button type="button" onclick="closeNoticeModal()" class="w-full py-3 rounded-xl bg-brand-navy text-white font-bold text-sm hover:bg-brand-navy/90 transition hc-btn-primary">
+        확인
+      </button>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[90%] bg-brand-navy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/15 text-center text-sm font-bold" role="status" aria-live="polite">
+    <span id="toast-msg">알림</span>
+  </div>
+
+  <!-- 전체 인터랙션 및 접근성 스크립트 -->
+  <script>
+    // =========================================================================
+    // 1. 기본 설정, 토스트 알림, 웹 접근성(글자 크기·고대비·모바일 메뉴)
+    // =========================================================================
+    const SITE_CONFIG = {
+      mainVideoSrc: 'video_1.mp4',
+      promoVideoSrc: 'video_2.mp4',
+    };
+    const GEMINI_API_KEY = '';
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    function setFontSize(size) {
+      const sizeMap = { sm: '14px', md: '16px', lg: '19px' };
+      document.documentElement.style.fontSize = sizeMap[size] || '16px';
+      ['sm', 'md', 'lg'].forEach((k) => {
+        const btn = document.getElementById('font-' + k);
+        if (!btn) return;
+        const active = k === size;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-md bg-white text-brand-navy font-bold transition'
+          : 'px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 transition font-medium';
+      });
+      try { localStorage.setItem('gcw_font_size', size); } catch (e) {}
+    }
+
+    function toggleHighContrast() {
+      const htmlEl = document.documentElement;
+      const isHC = htmlEl.getAttribute('data-theme') === 'high-contrast';
+      const btn = document.getElementById('btn-contrast');
+      const label = document.getElementById('contrast-label');
+      if (isHC) {
+        htmlEl.removeAttribute('data-theme');
+        if (btn) btn.setAttribute('aria-pressed', 'false');
+        if (label) label.textContent = '고대비 모드';
+        try { localStorage.setItem('gcw_high_contrast', '0'); } catch (e) {}
+      } else {
+        htmlEl.setAttribute('data-theme', 'high-contrast');
+        if (btn) btn.setAttribute('aria-pressed', 'true');
+        if (label) label.textContent = '일반 화면';
+        try { localStorage.setItem('gcw_high_contrast', '1'); } catch (e) {}
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      if (iconOpen) iconOpen.classList.toggle('hidden', isHidden);
+      if (iconClose) iconClose.classList.toggle('hidden', !isHidden);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      if (!menu) return;
+      menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (iconOpen) iconOpen.classList.remove('hidden');
+      if (iconClose) iconClose.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 2. 메인 히어로 영상 (video_1.mp4 완전 무음 고정 및 예외 처리)
+    // =========================================================================
+    function showMainVideoFallback() {
+      const fallback = document.getElementById('main-video-fallback');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function updateMainPlayIcon(isPlaying) {
+      const iconPause = document.getElementById('icon-main-pause');
+      const iconPlay = document.getElementById('icon-main-play');
+      const btn = document.getElementById('btn-main-play');
+      if (iconPause) iconPause.classList.toggle('hidden', !isPlaying);
+      if (iconPlay) iconPlay.classList.toggle('hidden', isPlaying);
+      if (btn) btn.setAttribute('aria-label', isPlaying ? '영상 일시정지' : '영상 재생');
+    }
+
+    function initMainPromoVideo() {
+      const video = document.getElementById('main-promo-video');
+      const fallback = document.getElementById('main-video-fallback');
+      if (!video) return;
+
+      video.muted = true;
+      video.defaultMuted = true;
+      video.volume = 0;
+
+      // 사운드 출력 원천 차단
+      video.addEventListener('volumechange', () => {
+        if (!video.muted || video.volume !== 0) {
+          video.muted = true;
+          video.volume = 0;
+        }
+      });
+
+      video.addEventListener('loadeddata', () => {
+        if (fallback) fallback.classList.add('hidden');
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        updateMainPlayIcon(true);
+      });
+
+      video.addEventListener('error', () => {
+        showMainVideoFallback();
+      });
+
+      video.addEventListener('play', () => updateMainPlayIcon(true));
+      video.addEventListener('pause', () => updateMainPlayIcon(false));
+
+      video.src = SITE_CONFIG.mainVideoSrc;
+      video.load();
+    }
+
+    function toggleMainVideoPlay() {
+      const video = document.getElementById('main-promo-video');
+      if (!video || video.error) return;
+      video.muted = true;
+      video.volume = 0;
+      if (video.paused) {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+
+    function restartMainVideo() {
+      const video = document.getElementById('main-promo-video');
+      if (!video || video.error) return;
+      video.muted = true;
+      video.volume = 0;
+      video.currentTime = 0;
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+
+    function fullscreenMainVideo() {
+      const video = document.getElementById('main-promo-video');
+      if (!video) return;
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    }
+
+    // =========================================================================
+    // 3. 공식 홍보 영상 (video_2.mp4 연동 + 시각장애인 여성 내레이션·실시간 자막)
+    // =========================================================================
+    const PROMO_SCENES = [
+      {
+        badge: 'SCENE 1 / 6 · 협의회 소개',
+        subtitle: '함께 존중하고, 함께 자라나는 김천',
+        title: '김천시장애인복지협의회를 소개합니다',
+        chips: ['2026년 8월 1일 결성', '4개 단체 연대 출범', '김천시 장애인 복지 협의체'],
+        bgColors: ['#142B5A', '#0E2448', '#008075'],
+        gradientClass: 'from-[#142B5A]/80 via-[#0E2448]/70 to-[#008075]/55',
+        narration: '안녕하세요. 함께 존중하고 함께 자라나는 김천, 김천시장애인복지협의회입니다. 2026년 8월 1일, 김천시 4개 장애인 단체가 따뜻한 연대의 마음으로 뜻을 모아 새롭게 첫걸음을 내디뎠습니다.',
+        speechText: '안녕하세요. 함께 존중하고 함께 자라나는 김천, 김천시장애인복지협의회입니다. 이천이십육년 팔월 일일, 김천시 네 개 장애인 단체가 따뜻한 연대의 마음으로 뜻을 모아 새롭게 첫걸음을 내디뎠습니다.',
+        isEnding: false,
+      },
+      {
+        badge: 'SCENE 2 / 6 · 정관 제2조 설립 목적',
+        subtitle: '상호 협력 · 정보 공유 · 권익 향상',
+        title: '서로 손을 맞잡고 장애인의 권익과 복지를 높입니다',
+        chips: ['상호 협력', '정보 공유', '권익 향상', '복지 증진'],
+        bgColors: ['#0E2448', '#142B5A', '#006B62'],
+        gradientClass: 'from-[#0E2448]/80 via-[#142B5A]/75 to-[#006B62]/60',
+        narration: '우리 협의회는 김천시 장애인 관련 단체들이 서로 돕고 소중한 정보를 나누며, 장애인 한 분 한 분의 권익을 지키고 더 나은 복지 환경을 만들어 가는 것을 가장 소중한 목표로 삼고 있습니다.',
+        speechText: '우리 협의회는 김천시 장애인 관련 단체들이 서로 돕고 소중한 정보를 나누며, 장애인 한 분 한 분의 권익을 지키고 더 나은 복지 환경을 만들어 가는 것을 가장 소중한 목표로 삼고 있습니다.',
+        isEnding: false,
+      },
+      {
+        badge: 'SCENE 3 / 6 · 정관 제4조 핵심 목적사업 ①',
+        subtitle: '일상에 꼭 필요한 맞춤형 복지 지원',
+        title: '활동지원 · 장애인회관 위탁운영 · 일자리사업',
+        chips: ['장애인활동지원사업', '김천시장애인회관 위탁운영', '장애인일자리사업'],
+        bgColors: ['#142B5A', '#1E3A5F', '#B84333'],
+        gradientClass: 'from-[#142B5A]/80 via-[#1E3A5F]/70 to-[#EA5440]/45',
+        narration: '일상에 꼭 필요한 일부터 차근차근 챙기고 있습니다. 장애인활동지원사업과 활동지원사 교육을 비롯해, 김천시장애인회관과 복지시설 위탁운영, 그리고 자립을 돕는 장애인일자리사업을 성실히 수행합니다.',
+        speechText: '일상에 꼭 필요한 일부터 차근차근 챙기고 있습니다. 장애인활동지원사업과 활동지원사 교육을 비롯해, 김천시장애인회관과 복지시설 위탁운영, 그리고 자립을 돕는 장애인일자리사업을 성실히 수행합니다.',
+        isEnding: false,
+      },
+      {
+        badge: 'SCENE 4 / 6 · 정관 제4조 핵심 목적사업 ②',
+        subtitle: '정책 건의 · 권익 옹호 · 지역사회 연대',
+        title: '현장의 목소리를 정책으로, 장벽 없는 지역 공동체로',
+        chips: ['네트워크 구축', '복지 정책 건의', '인식 개선 캠페인', '공공기관 협력'],
+        bgColors: ['#0F2942', '#006058', '#142B5A'],
+        gradientClass: 'from-[#0F2942]/80 via-[#006058]/65 to-[#142B5A]/75',
+        narration: '또한 회원단체 간 든든한 협력망을 다지고, 현장의 목소리를 담은 복지 정책 건의와 권익 옹호, 장애인 인식 개선 캠페인, 정부 및 지자체와의 공익 협력 사업도 함께 펼쳐 나가고 있습니다.',
+        speechText: '또한 회원단체 간 든든한 협력망을 다지고, 현장의 목소리를 담은 복지 정책 건의와 권익 옹호, 장애인 인식 개선 캠페인, 정부 및 지자체와의 공익 협력 사업도 함께 펼쳐 나가고 있습니다.',
+        isEnding: false,
+      },
+      {
+        badge: 'SCENE 5 / 6 · 모두에게 열린 협의회',
+        subtitle: 'OPEN TO EVERYONE · 함께하는 연대',
+        title: '장애인단체, 기관, 기업, 시민 모두에게 활짝 열려 있습니다',
+        chips: ['장애인단체 최우선 환영', '유관기관 협력', '기업 ESG·후원', '시민 봉사 참여'],
+        bgColors: ['#142B5A', '#2B3A67', '#B67210'],
+        gradientClass: 'from-[#142B5A]/80 via-[#2B3A67]/70 to-[#F49D1A]/45',
+        narration: '출발은 4개 단체로 시작하지만, 김천시장애인복지협의회는 모두에게 활짝 열려 있습니다. 김천시 모든 장애인단체는 물론, 유관 기관과 기업, 그리고 따뜻한 마음을 나누고 싶은 시민 누구나 함께하실 수 있습니다.',
+        speechText: '출발은 네 개 단체로 시작하지만, 김천시장애인복지협의회는 모두에게 활짝 열려 있습니다. 김천시 모든 장애인단체는 물론, 유관 기관과 기업, 그리고 따뜻한 마음을 나누고 싶은 시민 누구나 함께하실 수 있습니다.',
+        isEnding: false,
+      },
+      {
+        badge: 'SCENE 6 / 6 · 함께 피어나는 김천',
+        subtitle: '함께 존중하고, 함께 자라나는 김천',
+        title: '김천시장애인복지협의회',
+        chips: ['대표전화 054-433-3900', 'gcw365@daum.net', '김천시장애인회관 1층'],
+        bgColors: ['#0E1E3D', '#142B5A', '#005F57'],
+        gradientClass: 'from-[#0E1E3D]/85 via-[#142B5A]/80 to-[#005F57]/70',
+        narration: '장벽 없이 누구나 편안하게 함께 걷는 김천, 장애인 복지의 내일을 만드는 길에 지금 함께해 주세요. 감사합니다. 김천시장애인복지협의회였습니다.',
+        speechText: '장벽 없이 누구나 편안하게 함께 걷는 김천, 장애인 복지의 내일을 만드는 길에 지금 함께해 주세요. 감사합니다. 김천시장애인복지협의회였습니다.',
+        isEnding: true,
+      },
+    ];
+
+    let promoMp4Ready = false;
+    let promoSceneIndex = 0;
+    let promoPlaying = false;
+    let promoUserPaused = false;
+    let promoInView = false;
+    let promoSubtitleOn = true;
+    let promoTone = 'Kore';
+    let promoRate = 0.96;
+    let promoPlaybackToken = 0;
+    let promoAudioEl = null;
+    let promoPauseTimer = null;
+    let promoSoundMutedByUser = false;
+    let promoAutoUnmuteBound = false;
+    const geminiTtsCache = new Map();
+
+    function updatePromoMp4UI() {
+      const video = document.getElementById('promo-mp4-video');
+      if (!video || !promoMp4Ready) return;
+      const soundBtn = document.getElementById('promo-sound-btn');
+      const soundLabel = document.getElementById('promo-sound-label');
+      const iconMute = document.getElementById('promo-icon-mute');
+      const iconUnmute = document.getElementById('promo-icon-unmute');
+      if (!soundBtn) return;
+
+      soundBtn.classList.remove('hidden');
+      const isMuted = video.muted;
+      if (soundLabel) soundLabel.textContent = isMuted ? '소리 켜기' : '소리 끄기';
+      soundBtn.setAttribute('aria-label', isMuted ? '홍보 영상 소리 켜기' : '홍보 영상 소리 끄기');
+      if (iconMute) iconMute.classList.toggle('hidden', isMuted);
+      if (iconUnmute) iconUnmute.classList.toggle('hidden', !isMuted);
+    }
+
+    function bindAutoUnmuteOnFirstInteraction() {
+      if (promoAutoUnmuteBound) return;
+      promoAutoUnmuteBound = true;
+      const unlockSound = (e) => {
+        const soundBtn = document.getElementById('promo-sound-btn');
+        if (soundBtn && e.target && soundBtn.contains(e.target)) return;
+        const video = document.getElementById('promo-mp4-video');
+        if (video && promoMp4Ready && !promoSoundMutedByUser && video.muted) {
+          video.muted = false;
+          video.volume = 1.0;
+          if (video.paused) {
+            const p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+          updatePromoMp4UI();
+        }
+        window.removeEventListener('click', unlockSound, true);
+        window.removeEventListener('touchstart', unlockSound, true);
+        window.removeEventListener('keydown', unlockSound, true);
+        promoAutoUnmuteBound = false;
+      };
+      window.addEventListener('click', unlockSound, true);
+      window.addEventListener('touchstart', unlockSound, true);
+      window.addEventListener('keydown', unlockSound, true);
+    }
+
+    function tryAutoPlayPromoMp4(preferSound = true) {
+      const video = document.getElementById('promo-mp4-video');
+      if (!video || !promoMp4Ready) return;
+
+      const shouldSoundOn = preferSound && !promoSoundMutedByUser;
+      video.loop = true;
+      video.muted = !shouldSoundOn;
+      video.volume = 1.0;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            updatePromoMp4UI();
+          })
+          .catch(() => {
+            // 브라우저 정책으로 소리 포함 자동재생이 차단된 경우 무음으로 재생 후 첫 상호작용 시 자동으로 소리 복원
+            if (shouldSoundOn) {
+              video.muted = true;
+              bindAutoUnmuteOnFirstInteraction();
+              const mutedPromise = video.play();
+              if (mutedPromise && typeof mutedPromise.then === 'function') {
+                mutedPromise
+                  .then(() => updatePromoMp4UI())
+                  .catch(() => updatePromoMp4UI());
+              }
+            } else {
+              updatePromoMp4UI();
+            }
+          });
+      }
+    }
+
+    function togglePromoSound() {
+      const video = document.getElementById('promo-mp4-video');
+      if (!video || !promoMp4Ready) return;
+      if (video.muted) {
+        promoSoundMutedByUser = false;
+        video.muted = false;
+        video.volume = 1.0;
+      } else {
+        promoSoundMutedByUser = true;
+        video.muted = true;
+      }
+      if (video.paused) {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+      updatePromoMp4UI();
+    }
+
+    function handlePromoNavClick() {
+      promoUserPaused = false;
+      if (promoMp4Ready) {
+        tryAutoPlayPromoMp4(true);
+      } else {
+        startPromoNarration();
+      }
+    }
+
+    function initPromoAutoPlay() {
+      const videoSection = document.getElementById('video');
+      if (!videoSection || !('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            promoInView = entry.isIntersecting;
+            if (entry.isIntersecting) {
+              if (promoMp4Ready) {
+                const video = document.getElementById('promo-mp4-video');
+                if (video && video.paused) tryAutoPlayPromoMp4(true);
+              } else if (!promoPlaying) {
+                startPromoNarration();
+              }
+            } else {
+              // 홍보영상 영역을 벗어나면 일시정지
+              if (promoMp4Ready) {
+                const video = document.getElementById('promo-mp4-video');
+                if (video && !video.paused) video.pause();
+              } else if (promoPlaying) {
+                stopPromoSpeechOnly();
+                promoPlaying = false;
+                updatePromoPlayUI(false);
+              }
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(videoSection);
+    }
+
+    function initPromoMp4() {
+      const video = document.getElementById('promo-mp4-video');
+      if (!video) return;
+
+      const fallbackUiIds = [
+        'promo-bg-canvas',
+        'promo-gradient-overlay',
+        'promo-top-bar',
+        'promo-visual-layer',
+        'promo-subtitle-wrap'
+      ];
+
+      video.loop = true;
+
+      video.addEventListener('loadeddata', () => {
+        promoMp4Ready = true;
+        stopPromoSpeechOnly();
+        promoPlaying = false;
+        video.classList.remove('hidden');
+        fallbackUiIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+        tryAutoPlayPromoMp4(true);
+      });
+
+      video.addEventListener('play', updatePromoMp4UI);
+      video.addEventListener('pause', updatePromoMp4UI);
+      video.addEventListener('ended', () => {
+        video.currentTime = 0;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      });
+      video.addEventListener('volumechange', updatePromoMp4UI);
+
+      video.addEventListener('error', () => {
+        promoMp4Ready = false;
+        video.classList.add('hidden');
+        fallbackUiIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove('hidden');
+        });
+        // MP4가 없을 때 폴백 장면 자동 무한 루프 시작
+        if (!promoPlaying) startPromoNarration();
+      });
+
+      video.src = SITE_CONFIG.promoVideoSrc;
+      video.load();
+    }
+
+    function stopPromoSpeechOnly() {
+      promoPlaybackToken++;
+      if (promoPauseTimer) {
+        clearTimeout(promoPauseTimer);
+        promoPauseTimer = null;
+      }
+      if (promoAudioEl) {
+        try {
+          promoAudioEl.pause();
+          promoAudioEl.currentTime = 0;
+        } catch (e) {}
+        promoAudioEl = null;
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function updatePromoPlayUI(isPlaying) {
+      const liveDot = document.getElementById('promo-live-dot');
+      if (liveDot) {
+        liveDot.classList.toggle('animate-pulse', isPlaying);
+      }
+    }
+
+    function selectBestKoreanFemaleVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const koVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
+      if (!koVoices.length) return null;
+
+      const priorities = [
+        (v) => /sunhi/i.test(v.name) && /natural|online/i.test(v.name),
+        (v) => /google/i.test(v.name) && /한국/i.test(v.name),
+        (v) => /yuna|sora/i.test(v.name),
+        (v) => /natural|online/i.test(v.name),
+        (v) => /female|여성|sunhi|jiyoon|seoyeon/i.test(v.name),
+      ];
+      for (const check of priorities) {
+        const found = koVoices.find(check);
+        if (found) return found;
+      }
+      return koVoices[0];
+    }
+
+    async function fetchGeminiTtsUrl(sceneIdx, voiceName) {
+      if (!GEMINI_API_KEY) return null;
+      const cacheKey = `${sceneIdx}_${voiceName}`;
+      if (geminiTtsCache.has(cacheKey)) return geminiTtsCache.get(cacheKey);
+      return null;
+    }
+
+    function renderPromoScene(index) {
+      const scene = PROMO_SCENES[index] || PROMO_SCENES[0];
+      const badgeEl = document.getElementById('promo-scene-badge');
+      const overlayEl = document.getElementById('promo-gradient-overlay');
+      const visualEl = document.getElementById('promo-visual-layer');
+      const subEl = document.getElementById('promo-subtitle-text');
+
+      if (badgeEl) badgeEl.textContent = scene.badge;
+      if (overlayEl) {
+        overlayEl.className = `absolute inset-0 z-[1] transition-all duration-1000 bg-gradient-to-br ${scene.gradientClass}`;
+      }
+      if (subEl) subEl.textContent = scene.narration;
+
+      if (!visualEl) return;
+
+      if (scene.isEnding) {
+        visualEl.innerHTML = `
+          <div class="promo-scene-enter flex flex-col items-center justify-center">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl px-7 py-5 sm:px-10 sm:py-7 shadow-2xl border border-white/40 flex flex-col items-center">
+              <svg class="w-24 h-20 sm:w-32 sm:h-24 mb-2 promo-float" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="46" r="10.5" fill="#142B5A"/>
+                <path d="M14 64 C14 58 22 57 28 57 C34 57 42 50 49 41 C51.5 38 55 41 52.5 45 C47 54 39 62 36 66 C34 78 46 95 66 106 L44 112 C26 98 14 80 14 64 Z" fill="#142B5A"/>
+                <circle cx="56" cy="31" r="11" fill="#008075"/>
+                <path d="M47 52 C47 45 55 44 62 42 C70 39 78 28 84 15 C86 11 90 13 88.5 18 C84 32 75 44 68 51 C64 68 74 88 94 102 L69 104 C53 89 45 68 47 52 Z" fill="#008075"/>
+                <circle cx="104" cy="31" r="11" fill="#EA5440"/>
+                <path d="M113 52 C113 45 105 44 98 42 C90 39 82 28 76 15 C74 11 70 13 71.5 18 C76 32 85 44 92 51 C96 68 86 88 66 102 L91 104 C107 89 115 68 113 52 Z" fill="#EA5440"/>
+                <circle cx="136" cy="46" r="10.5" fill="#F49D1A"/>
+                <path d="M146 64 C146 58 138 57 132 57 C126 57 118 50 111 41 C108.5 38 105 41 107.5 45 C113 54 121 62 124 66 C126 78 114 95 94 106 L116 112 C134 98 146 80 146 64 Z" fill="#F49D1A"/>
+                <path d="M22 121 Q80 96 138 121 Q80 106 22 121 Z" fill="#142B5A"/>
+                <path d="M36 127 Q80 109 124 127 Q80 116 36 127 Z" fill="#142B5A"/>
+              </svg>
+              <h3 class="text-xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">${scene.title}</h3>
+              <p class="text-xs sm:text-sm font-bold text-brand-teal mt-1">${scene.subtitle}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+              ${scene.chips.map((c) => `<span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold backdrop-blur-sm">${c}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        visualEl.innerHTML = `
+          <div class="promo-scene-enter max-w-3xl mx-auto">
+            <p class="inline-block px-3.5 py-1 rounded-full bg-brand-amber/20 border border-brand-amber/40 text-brand-amber text-xs sm:text-sm font-extrabold mb-3 sm:mb-4">
+              ${scene.subtitle}
+            </p>
+            <h3 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight drop-shadow-md mb-4 sm:mb-6">
+              ${scene.title}
+            </h3>
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+              ${scene.chips.map((c) => `<span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold backdrop-blur-sm">${c}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function startPromoNarration() {
+      if (promoMp4Ready) return;
+      promoPlaying = true;
+      updatePromoPlayUI(true);
+      playPromoScene(promoSceneIndex);
+    }
+
+    async function playPromoScene(index) {
+      if (promoMp4Ready) return;
+      stopPromoSpeechOnly();
+
+      promoSceneIndex = ((index % PROMO_SCENES.length) + PROMO_SCENES.length) % PROMO_SCENES.length;
+      renderPromoScene(promoSceneIndex);
+
+      if (!promoPlaying) return;
+      const myToken = promoPlaybackToken;
+      const scene = PROMO_SCENES[promoSceneIndex];
+
+      const onSceneComplete = () => {
+        if (myToken !== promoPlaybackToken || !promoPlaying) return;
+        const nextIdx = (promoSceneIndex + 1) % PROMO_SCENES.length;
+        promoPauseTimer = setTimeout(() => {
+          if (myToken === promoPlaybackToken && promoPlaying) {
+            playPromoScene(nextIdx);
+          }
+        }, 650);
+      };
+
+      if (GEMINI_API_KEY) {
+        const audioUrl = await fetchGeminiTtsUrl(promoSceneIndex, promoTone);
+        if (myToken !== promoPlaybackToken) return;
+        if (audioUrl) {
+          const nextIdx = (promoSceneIndex + 1) % PROMO_SCENES.length;
+          fetchGeminiTtsUrl(nextIdx, promoTone);
+          promoAudioEl = new Audio(audioUrl);
+          promoAudioEl.playbackRate = promoRate;
+          promoAudioEl.onended = onSceneComplete;
+          promoAudioEl.onerror = onSceneComplete;
+          promoAudioEl.play().catch(() => {
+            promoPauseTimer = setTimeout(onSceneComplete, 4800);
+          });
+          return;
+        }
+      }
+
+      if (!('speechSynthesis' in window)) {
+        promoPauseTimer = setTimeout(onSceneComplete, 4800);
+        return;
+      }
+
+      const rawText = scene.speechText || scene.narration;
+      const sentences = rawText.split(/(?<=[.!?])\s+/).filter(Boolean);
+      const voice = selectBestKoreanFemaleVoice();
+      const toneRateOffset = { Kore: 0, Aoede: -0.04, Leda: -0.02, Zephyr: 0.03 }[promoTone] || 0;
+      const tonePauseMs = { Kore: 420, Aoede: 500, Leda: 450, Zephyr: 380 }[promoTone] || 420;
+      const finalRate = Math.max(0.75, Math.min(1.25, promoRate + toneRateOffset));
+
+      let sIdx = 0;
+      const speakNextSentence = () => {
+        if (myToken !== promoPlaybackToken || !promoPlaying) return;
+        if (sIdx >= sentences.length) {
+          onSceneComplete();
+          return;
+        }
+        try {
+          const utter = new SpeechSynthesisUtterance(sentences[sIdx]);
+          utter.lang = 'ko-KR';
+          if (voice) utter.voice = voice;
+          utter.rate = finalRate;
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+
+          utter.onend = () => {
+            if (myToken !== promoPlaybackToken || !promoPlaying) return;
+            sIdx++;
+            if (sIdx < sentences.length) {
+              promoPauseTimer = setTimeout(speakNextSentence, tonePauseMs);
+            } else {
+              onSceneComplete();
+            }
+          };
+          utter.onerror = () => {
+            if (myToken !== promoPlaybackToken || !promoPlaying) return;
+            promoPauseTimer = setTimeout(onSceneComplete, 4500);
+          };
+
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          promoPauseTimer = setTimeout(onSceneComplete, 4500);
+        }
+      };
+
+      speakNextSentence();
+    }
+
+    // 시네마틱 모션 그래픽 배경 캔버스 (video_2.mp4 미존재 시 자동 작동)
+    function initPromoCanvas() {
+      const canvas = document.getElementById('promo-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const palette = ['#142B5A', '#008075', '#EA5440', '#F49D1A'];
+      const particles = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 2 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 0.0006,
+        vy: (Math.random() - 0.5) * 0.0006,
+        color: palette[i % palette.length],
+      }));
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+        }
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      let tick = 0;
+      function draw() {
+        if (!promoMp4Ready && canvas.width > 0 && canvas.height > 0) {
+          tick += 0.01;
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          // 부드러운 파동 곡선 (로고의 기반 곡선 상징)
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+          ctx.lineWidth = 2;
+          for (let line = 0; line < 2; line++) {
+            ctx.beginPath();
+            const baseY = h * (0.78 + line * 0.07);
+            for (let x = 0; x <= w; x += 24) {
+              const y = baseY - Math.sin((x / w) * Math.PI) * 32 + Math.sin(tick * 1.4 + x * 0.01 + line) * 6;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // 4색 연대 빛 입자
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > 1) p.vx *= -1;
+            if (p.y < 0 || p.y > 1) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = 0.45;
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // =========================================================================
+    // 4. 공지사항 모달, 문의 유형 자동 선택 및 온라인 문의 접수
+    // =========================================================================
+    const NOTICE_ITEMS = [
+      {
+        badge: '출범·정관',
+        title: '김천시장애인복지협의회 공식 출범 및 운영 정관 제정 안내',
+        date: '2026.08.10',
+        body: '김천시장애인복지협의회는 2026년 8월 1일 김천시 소재 4개 장애인 단체(교통·지체·시각·뇌병변)의 연대로 공식 출범하였으며, 2026년 8월 10일 창립이사회 의결을 통해 운영 정관을 제정·시행하였습니다.\n\n앞으로 정관 제2조 및 제4조에 따라 장애인의 권익 향상과 복지 증진을 위해 투명하고 성실하게 사업을 수행해 나가겠습니다.',
+      },
+      {
+        badge: '열린참여',
+        title: '신규 장애인단체 가입 및 유관기관·기업·개인 참여 안내',
+        date: '2026.08.20',
+        body: '출발은 4개 단체로 시작하지만 김천시장애인복지협의회는 김천시 모든 장애인단체, 유관 기관, 기업·회사, 그리고 개인 시민 모두에게 활짝 열려 있습니다.\n\n정관 제7조에 따라 가입을 희망하는 단체 또는 개인은 사무국(054-433-3900 / gcw365@daum.net) 또는 홈페이지 온라인 문의로 언제든 신청하실 수 있습니다.',
+      },
+      {
+        badge: '복지사업',
+        title: '장애인활동지원·일자리·복지시설 지원 및 사무국 상담 안내',
+        date: '2026.09.01',
+        body: '김천시장애인복지협의회 사무국(경상북도 김천시 매목1길 65 김천시장애인회관 1층)에서는 장애인활동지원사업, 장애인일자리사업, 권익 옹호 및 복지 상담을 상시 운영하고 있습니다.\n\n운영시간: 평일 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00 / 주말·공휴일 휴무)\n대표전화: 054-433-3900 | 이메일: gcw365@daum.net',
+      },
+    ];
+
+    function openNoticeModal(idx) {
+      const item = NOTICE_ITEMS[idx];
+      const modal = document.getElementById('notice-modal');
+      if (!item || !modal) return;
+      const badgeEl = document.getElementById('modal-badge');
+      const titleEl = document.getElementById('modal-title');
+      const dateEl = document.getElementById('modal-date');
+      const bodyEl = document.getElementById('modal-body');
+
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (titleEl) titleEl.textContent = item.title;
+      if (dateEl) dateEl.textContent = item.date;
+      if (bodyEl) bodyEl.textContent = item.body;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNoticeModal() {
+      const modal = document.getElementById('notice-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function selectInquiryType(typeValue) {
+      const selectEl = document.getElementById('inq-type');
+      if (selectEl) {
+        selectEl.value = typeValue;
+        selectEl.focus({ preventScroll: true });
+      }
+    }
+
+    function handleInquirySubmit(event) {
+      event.preventDefault();
+      const type = document.getElementById('inq-type')?.value || '일반 문의';
+      const name = document.getElementById('inq-name')?.value.trim() || '';
+      const phone = document.getElementById('inq-phone')?.value.trim() || '';
+      const message = document.getElementById('inq-message')?.value.trim() || '';
+
+      if (!name || !phone || !message) {
+        showToast('필수 입력 항목을 모두 작성해 주세요.');
+        return;
+      }
+
+      showToast(`[${type}] 접수가 완료되었습니다. 사무국(054-433-3900)에서 신속히 연락드리겠습니다.`);
+      event.target.reset();
+    }
+
+    // =========================================================================
+    // 5. 스크롤 등장 애니메이션 및 초기 실행
+    // =========================================================================
+    function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      reveals.forEach((el) => io.observe(el));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNoticeModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 저장된 접근성 설정 복원
+      try {
+        const savedSize = localStorage.getItem('gcw_font_size');
+        if (savedSize) setFontSize(savedSize);
+        if (localStorage.getItem('gcw_high_contrast') === '1') toggleHighContrast();
+      } catch (e) {}
+
+      // 음성 목록 사전 로드
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+
+      initMainPromoVideo();
+      initPromoCanvas();
+      renderPromoScene(0);
+      initPromoMp4();
+      initPromoAutoPlay();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
