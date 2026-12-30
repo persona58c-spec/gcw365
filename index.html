@@ -878,12 +878,15 @@
             </div>
           </div>
 
-          <!-- 우측: 온라인 문의 폼 -->
+          <!-- 우측: 온라인 문의 폼 (gcw365@daum.net 실시간 메일 발송 연동) -->
           <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border border-slate-200 shadow-sm hc-card">
             <h3 class="text-xl font-extrabold text-brand-navy mb-2">온라인 참여 · 상담 문의</h3>
-            <p class="text-sm text-slate-600 mb-6">문의 유형을 선택하고 내용을 남겨주시면 사무국 담당자가 신속히 연락드리겠습니다.</p>
+            <p class="text-sm text-slate-600 mb-6">문의 유형을 선택하고 내용을 남겨주시면 사무국 공식 메일(<strong>gcw365@daum.net</strong>)로 즉시 접수되어 담당자가 신속히 연락드리겠습니다.</p>
 
             <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+              <!-- 자동 스팸 방지용 숨김 필드 -->
+              <input type="text" id="inq-honey" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
               <div>
                 <label for="inq-type" class="block text-sm font-bold text-brand-navy mb-1.5">문의 유형</label>
                 <select id="inq-type" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-brand-navy">
@@ -908,11 +911,16 @@
               </div>
 
               <div>
+                <label for="inq-email" class="block text-sm font-bold text-brand-navy mb-1.5">회신받을 이메일 <span class="text-slate-400 font-normal">(선택)</span></label>
+                <input type="email" id="inq-email" placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-navy" />
+              </div>
+
+              <div>
                 <label for="inq-message" class="block text-sm font-bold text-brand-navy mb-1.5">문의 내용</label>
                 <textarea id="inq-message" rows="4" required placeholder="가입, 협력, 봉사, 복지사업 상담 등 궁금하신 내용을 자유롭게 적어주세요." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-navy resize-none"></textarea>
               </div>
 
-              <button type="submit" class="w-full py-4 rounded-2xl bg-brand-navy text-white font-extrabold text-base hover:bg-brand-navy/90 transition shadow-md hc-btn-primary">
+              <button type="submit" id="inq-submit-btn" class="w-full py-4 rounded-2xl bg-brand-navy text-white font-extrabold text-base hover:bg-brand-navy/90 disabled:opacity-60 disabled:cursor-not-allowed transition shadow-md hc-btn-primary">
                 문의 접수하기
               </button>
             </form>
@@ -1016,6 +1024,7 @@
     const SITE_CONFIG = {
       mainVideoSrc: 'video_1.mp4',
       promoVideoSrc: 'video_2.mp4',
+      contactEmail: 'gcw365@daum.net',
     };
     const GEMINI_API_KEY = '';
 
@@ -1029,7 +1038,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 3600);
+      }, 4500);
     }
 
     function setFontSize(size) {
@@ -1721,7 +1730,7 @@
     }
 
     // =========================================================================
-    // 4. 공지사항 모달, 문의 유형 자동 선택 및 온라인 문의 접수
+    // 4. 공지사항 모달, 문의 유형 자동 선택 및 온라인 문의 메일 발송 연동
     // =========================================================================
     const NOTICE_ITEMS = [
       {
@@ -1779,20 +1788,68 @@
       }
     }
 
-    function handleInquirySubmit(event) {
+    async function handleInquirySubmit(event) {
       event.preventDefault();
+      const form = event.target;
+      const honey = document.getElementById('inq-honey')?.value || '';
+      if (honey) return; // 스팸 봇 차단
+
       const type = document.getElementById('inq-type')?.value || '일반 문의';
       const name = document.getElementById('inq-name')?.value.trim() || '';
       const phone = document.getElementById('inq-phone')?.value.trim() || '';
+      const email = document.getElementById('inq-email')?.value.trim() || '';
       const message = document.getElementById('inq-message')?.value.trim() || '';
+      const submitBtn = document.getElementById('inq-submit-btn');
 
       if (!name || !phone || !message) {
         showToast('필수 입력 항목을 모두 작성해 주세요.');
         return;
       }
 
-      showToast(`[${type}] 접수가 완료되었습니다. 사무국(054-433-3900)에서 신속히 연락드리겠습니다.`);
-      event.target.reset();
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '사무국으로 전송 중입니다...';
+      }
+
+      const payload = {
+        _subject: `[김천시장애인복지협의회 홈페이지 문의] ${type} - ${name}`,
+        _template: 'table',
+        _captcha: 'false',
+        문의유형: type,
+        '성함 / 단체·기업명': name,
+        연락처: phone,
+        회신이메일: email || '미입력',
+        문의내용: message,
+      };
+      if (email) {
+        payload._replyto = email;
+      }
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.contactEmail}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.success === 'true' || data.success === true || res.status === 200)) {
+          showToast(`[${type}] 사무국 메일(${SITE_CONFIG.contactEmail})로 정상 접수되었습니다!`);
+          form.reset();
+        } else {
+          throw new Error('메일 전송 응답 오류');
+        }
+      } catch (err) {
+        showToast(`일시적인 통신 오류가 발생했습니다. 대표전화(054-433-3900) 또는 ${SITE_CONFIG.contactEmail}로 직접 연락해 주세요.`);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '문의 접수하기';
+        }
+      }
     }
 
     // =========================================================================
